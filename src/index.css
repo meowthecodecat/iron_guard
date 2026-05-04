@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Press+Start+2P&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg-base: #0a0a0f;
+  --bg-surface: #12121a;
+  --bg-card: #1a1a26;
+  --accent-red: #ff4d1c;
+  --accent-yellow: #ffd93d;
+  --accent-blue: #4d9fff;
+  --accent-green: #4dff91;
+  --text-primary: #f0ece0;
+  --text-muted: #7a7a9a;
+  --border: #2a2a3a;
+  --scanline: rgba(0, 0, 0, 0.15);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: auto;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+.font-pixel {
+  font-family: "Press Start 2P", system-ui, sans-serif;
+}
+
+.pixel-card {
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+}
+
+.pixel-shadow {
+  box-shadow: 4px 4px 0px var(--accent-red);
+}
+
+.pixel-focus:focus-visible {
+  outline: 2px solid var(--accent-yellow);
+  outline-offset: 2px;
+}
+
+.pixel-interactive {
+  box-shadow: 4px 4px 0px var(--shadow-color, var(--accent-red));
+  transition:
+    transform 120ms steps(2, end),
+    box-shadow 120ms steps(2, end),
+    background-color 120ms steps(2, end),
+    border-color 120ms steps(2, end);
+}
+
+.pixel-interactive:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--shadow-color, var(--accent-red));
+}
+
+.pixel-interactive:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--shadow-color, var(--accent-red));
+}
+
+@keyframes player-bob-kf {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+.player-bob {
+  animation: player-bob-kf 1.5s steps(2, end) infinite;
+}
+
+@keyframes player-victory-kf {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-12px);
+  }
+}
+
+.player-victory {
+  animation: player-victory-kf 0.45s steps(3, end) forwards;
+}
+
+.player-defeat {
+  transform: translateY(10px);
+  opacity: 0.85;
+}
+
+@keyframes legend-aura-kf {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 4px #ff4d1c);
+  }
+  50% {
+    filter: drop-shadow(0 0 12px #ff4d1c);
+  }
+}
+
+.player-legend-wrap {
+  animation: legend-aura-kf 1.2s steps(2, end) infinite;
+}
+
+@keyframes xp-flash-kf {
+  0% {
+    background-color: rgba(255, 255, 255, 0);
+  }
+  40% {
+    background-color: rgba(255, 255, 255, 0.35);
+  }
+  100% {
+    background-color: rgba(255, 255, 255, 0);
+  }
+}
+
+.xp-bar-flash .xp-bar-fill {
+  animation: xp-flash-kf 0.28s steps(2, end);
+}
+
+@keyframes rpg-shimmer-kf {
+  0% {
+    background-position: -120% 0;
+  }
+  100% {
+    background-position: 120% 0;
+  }
+}
+
+.rpg-shimmer:hover {
+  background-image: linear-gradient(
+    110deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 60%
+  );
+  background-size: 200% 100%;
+  animation: rpg-shimmer-kf 1.4s steps(4, end) infinite;
+}
